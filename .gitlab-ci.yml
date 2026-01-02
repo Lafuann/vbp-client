@@ -1,0 +1,49 @@
+variables:
+  DOCKER_TLS_CERTDIR: "/certs"
+  DEV_DIR: ${DEV_DIR}
+  PROD_DIR: ${PROD_DIR}
+
+stages:
+  - deploy_dev
+  - deploy_prod
+
+deploy_dev:
+  stage: deploy_dev
+  image: alpine
+  environment:
+    name: development
+  before_script:
+    - apk add openssh-client
+    - apk add curl
+    - eval $(ssh-agent -s)
+    - echo "$PRIMARY_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+  script:
+    - ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} "cd ${DEV_DIR}; git reset --hard && git pull origin develop && npm ci && npm run build && pm2 restart client-dev"
+  interruptible: true
+  only:
+    - develop
+
+ 
+deploy_prod:
+  stage: deploy_prod
+  image: alpine
+  environment:
+    name: development
+  before_script:
+    - apk add openssh-client
+    - apk add curl
+    - eval $(ssh-agent -s)
+    - echo "$PRIMARY_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+  script:
+    - ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} "cd ${PROD_DIR}; git reset --hard && git pull origin main && npm ci && npm run build && pm2 restart client-prod"
+  interruptible: true
+  only:
+    - main
+
+       
+
+
