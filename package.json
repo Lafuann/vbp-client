@@ -11,8 +11,7 @@
     "lint": "next lint"
   },
   "repository": {
-    "type": "git",
-    "url": "git+https://glpat-aT1xa-KmPtQJeBbpZswC@gitlab.com/lafuan/vbp-client.git"
+    "type": "git"
   },
   "author": "Naufal",
   "license": "ISC",
