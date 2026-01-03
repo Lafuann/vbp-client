@@ -10,9 +10,6 @@
     "start-prod": "next start -p 4000",
     "lint": "next lint"
   },
-  "repository": {
-    "type": "git"
-  },
   "author": "Naufal",
   "license": "ISC",
   "bugs": {
